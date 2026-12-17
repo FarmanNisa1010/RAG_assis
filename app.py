@@ -401,24 +401,24 @@ uploaded_file = st.sidebar.file_uploader(
 st.sidebar.markdown("---")
 
 st.sidebar.markdown(
-    "### 🔐 Groq API Configuration"
+    "### 🔐 OpenAI API Configuration"
 )
 
 # Check Streamlit secrets first.
-secret_api_key = get_groq_api_key()
+secret_api_key = get_openai_api_key()
 
 if secret_api_key:
 
     api_key = secret_api_key
 
     st.sidebar.success(
-        "Groq API key loaded from Streamlit secrets."
+        "OpenAI API key loaded from Streamlit secrets."
     )
 
 else:
 
     api_key = st.sidebar.text_input(
-        "Enter your Groq API Key",
+        "Enter your OpenAI API Key",
         type="password",
         placeholder="gsk_...",
         help="Your API key is used to generate answers."
@@ -435,7 +435,7 @@ st.sidebar.write(
 )
 
 st.sidebar.write(
-    f"**LLM:** {GROQ_MODEL}"
+    f"**LLM:** {OPENAI_MODEL}"
 )
 
 st.sidebar.write(
